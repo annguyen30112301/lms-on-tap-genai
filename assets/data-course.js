@@ -1,373 +1,535 @@
-/* Cấu trúc khóa học (theo mục lục khóa học gốc) + ghi chú ôn tập tự biên soạn.
-   Nội dung ghi chú, bài tập và câu hỏi là bản viết lại để ôn tập, không phải tài liệu gốc. */
+/* Cấu trúc khóa học + ghi chú ôn tập (tự biên soạn).
+   Tên hoạt động và cấu hình quiz theo cấu trúc khóa; toàn bộ ghi chú, bài tập và câu hỏi là bản tự viết. */
 window.COURSE = {
-  title: "Generative AI Foundations Certification",
+  title: "Nền tảng AI tạo sinh",
   shortname: "GENAI-FOUNDATIONS",
-  category: "Fall 2026",
+  banner: { kicker: "Khóa ôn tập 4 buổi", line1: "NỀN TẢNG", line2: "AI TẠO SINH", tagline: "Hiểu bản chất, giao việc rõ ràng, kiểm chứng kỹ, dùng đúng mực" },
   sections: [
     {
-      id: 0,
-      name: "Chung",
-      summary: "",
+      id: 0, name: "Chung", nav: "Chung",
       activities: [
-        { id: "forum", type: "forum", name: "Diễn đàn trao đổi" },
-        { id: "res-objectives", type: "resource", name: "Mục tiêu bài thi", page: "objectives" },
-        { id: "res-guide", type: "resource", name: "Hướng dẫn dự thi", page: "guide" }
+        { id: "guide", type: "page", name: "Hướng dẫn học và dự thi", page: "guide" }
       ]
     },
     {
-      id: 1,
-      name: "Nền tảng, mô hình, đầu vào/đầu ra và lựa chọn công cụ",
-      summary: "Buổi 1 làm rõ AI tạo sinh là gì, mô hình được xây dựng qua những giai đoạn nào, các họ mô hình và thuật ngữ thường gặp, cùng cách ghép đúng loại đầu vào – đầu ra – nhiệm vụ để chọn công cụ phù hợp.",
+      id: 1, name: "Buổi 1. Nền tảng và lựa chọn công cụ", nav: "Buổi 1. Nền tảng và lựa chọn công cụ",
+      sub: "Nền tảng, mô hình, đầu vào, đầu ra và công cụ",
+      summary: "Buổi mở đầu giúp bạn trả lời được: AI tạo sinh khác gì các loại AI khác, nó sinh ra nội dung qua những bước nào, và khi nào nên dùng công cụ nào.",
+      bullets: [
+        "Đặt AI tạo sinh cạnh các nhóm AI khác: dự đoán, phân biệt, phân tích, thống kê.",
+        "Từ dữ liệu đến câu trả lời: token, huấn luyện, suy luận, và lý do đầu ra có thể sai.",
+        "Bốn họ mô hình hay gặp: transformer, diffusion, GAN, VAE.",
+        "Các kiểu đầu vào và đầu ra: chữ, ảnh, tiếng, video, mã.",
+        "Chọn công cụ theo mục đích, độ riêng tư, chất lượng và chi phí.",
+        "Giới hạn cần nhớ: bịa thông tin, kết quả không ổn định, kiến thức lỗi thời."
+      ],
       activities: [
-        { id: "v1-1", type: "video", name: "[Buổi 1] Phần 1 – Định nghĩa AI tạo sinh", page: "l11" },
-        { id: "q1-1", type: "quiz", name: "Trắc nghiệm 1.1", quiz: { pick: [{ cat: "s1.1", n: "all" }] } },
-        { id: "v1-2", type: "video", name: "[Buổi 1] Phần 2 – Các quy trình của AI tạo sinh", page: "l12" },
-        { id: "q1-2", type: "quiz", name: "Trắc nghiệm 1.2", quiz: { pick: [{ cat: "s1.2", n: "all" }] } },
-        { id: "v1-3", type: "video", name: "[Buổi 1] Phần 3 – Các loại mô hình và thuật ngữ", page: "l13" },
-        { id: "q1-3", type: "quiz", name: "Trắc nghiệm 1.3", quiz: { pick: [{ cat: "s1.3", n: "all" }] } },
-        { id: "v1-4", type: "video", name: "[Buổi 1] Phần 4 – Đầu vào, đầu ra và nhiệm vụ", page: "l14" },
-        { id: "q1-4", type: "quiz", name: "Trắc nghiệm 1.4", quiz: { pick: [{ cat: "s1.4", n: "all" }] } },
+        { id: "l1-1", type: "page", name: "[Buổi 1] Phần 1. Định nghĩa AI tạo sinh", page: "l11", mins: 12, obj: ["1.1"] },
+        { id: "q1-1", type: "quiz", name: "Trắc nghiệm 1.1", desc: "Định nghĩa AI tạo sinh", quiz: { pick: [{ cat: "s1.1", n: 5 }], pass: 70 } },
+        { id: "l1-2", type: "page", name: "[Buổi 1] Phần 2. AI tạo sinh tạo đầu ra như thế nào", page: "l12", mins: 15, obj: ["1.2", "1.6"] },
+        { id: "q1-2", type: "quiz", name: "Trắc nghiệm 1.2", desc: "AI tạo sinh tạo đầu ra như thế nào", quiz: { pick: [{ cat: "s1.2", n: 5 }], pass: 70 } },
+        { id: "l1-3", type: "page", name: "[Buổi 1] Phần 3. Các loại mô hình và thuật ngữ", page: "l13", mins: 15, obj: ["1.2", "1.4"] },
+        { id: "q1-3", type: "quiz", name: "Trắc nghiệm 1.3", desc: "Các loại mô hình và thuật ngữ", quiz: { pick: [{ cat: "s1.3", n: 5 }], pass: 70 } },
+        { id: "l1-4", type: "page", name: "[Buổi 1] Phần 4. Đầu vào, đầu ra và chọn công cụ", page: "l14", mins: 12, obj: ["1.3", "1.5"] },
+        { id: "q1-4", type: "quiz", name: "Trắc nghiệm 1.4", desc: "Đầu vào, đầu ra và chọn công cụ", quiz: { pick: [{ cat: "s1.4", n: 5 }], pass: 70 } },
         { id: "lbl1", type: "label", name: "Bài kiểm tra:" },
-        { id: "a1", type: "assign", name: "Assignment 1", page: "a1" },
-        { id: "kt1", type: "quiz", name: "Kiểm tra kiến thức 1", quiz: { pick: [{ cat: "s1", n: 10 }] } }
+        { id: "a-1", type: "assign", name: "Bài tập 1. Chọn công cụ cho một nhiệm vụ", page: "a1" },
+        { id: "k1", type: "quiz", name: "Kiểm tra kiến thức 1", desc: "Tổng hợp Buổi 1", quiz: { pick: [{ obj: "1", n: 8 }], pass: 70 } }
       ]
     },
     {
-      id: 2,
-      name: "Kỹ thuật Prompt cơ bản",
-      summary: "Buổi 2 tập trung vào cấu trúc một câu lệnh (prompt) tốt và các kỹ thuật cơ bản: zero-shot, few-shot, suy luận từng bước, chia nhỏ nhiệm vụ và lặp lại để cải thiện đầu ra.",
+      id: 2, name: "Buổi 2. Kỹ thuật prompt cơ bản", nav: "Buổi 2. Kỹ thuật prompt cơ bản",
+      sub: "Viết prompt cho văn bản, hình ảnh và video",
+      summary: "Buổi 2 luyện kỹ năng giao việc cho AI sao cho rõ ràng, đủ ý, và biết soát lại kết quả trước khi đem dùng.",
+      bullets: [
+        "Khung sáu thành phần của một prompt: vai trò, nhiệm vụ, ngữ cảnh, dữ liệu, định dạng, tiêu chí.",
+        "Biến đổi nội dung có sẵn: đổi hình thức, biên tập, dịch, cá nhân hóa theo người đọc.",
+        "Prompt ảnh: chủ thể, bối cảnh, phong cách, bố cục, mục đích sử dụng.",
+        "Prompt video: hành động, chuyển động máy quay, âm thanh, thời lượng và ràng buộc.",
+        "Soát đầu ra: đúng sự thật, không lộ dữ liệu, không gây hiểu lầm."
+      ],
       activities: [
-        { id: "v2-1", type: "video", name: "[Buổi 2] Phần 1 – Kỹ thuật câu lệnh cơ bản", page: "l21" },
-        { id: "q2-1", type: "quiz", name: "Trắc nghiệm 2.1", quiz: { pick: [{ cat: "s2.1", n: "all" }] } },
-        { id: "v2-2", type: "video", name: "[Buổi 2] Phần 2 – Kỹ thuật câu lệnh cơ bản", page: "l22" },
-        { id: "q2-2", type: "quiz", name: "Trắc nghiệm 2.2", quiz: { pick: [{ cat: "s2.2", n: "all" }] } },
+        { id: "l2-1", type: "page", name: "[Buổi 2] Phần 1. Prompt cho văn bản", page: "l21", mins: 15, obj: ["2.1", "2.2"] },
+        { id: "q2-1", type: "quiz", name: "Trắc nghiệm 2.1", desc: "Prompt cho văn bản", quiz: { pick: [{ obj: ["2.1", "2.2"], n: 5 }], pass: 70 } },
+        { id: "l2-2", type: "page", name: "[Buổi 2] Phần 2. Prompt cho hình ảnh và video", page: "l22", mins: 15, obj: ["2.3", "2.4"] },
+        { id: "q2-2", type: "quiz", name: "Trắc nghiệm 2.2", desc: "Prompt cho hình ảnh và video", quiz: { pick: [{ obj: ["2.3", "2.4"], n: 5 }], pass: 70 } },
         { id: "lbl2", type: "label", name: "Bài kiểm tra:" },
-        { id: "a2", type: "assign", name: "Assignment 2", page: "a2" },
-        { id: "kt2", type: "quiz", name: "Kiểm tra kiến thức 2", quiz: { pick: [{ cat: "s2", n: 10 }] } }
+        { id: "a-2", type: "assign", name: "Bài tập 2. Bộ ba prompt", page: "a2" },
+        { id: "k2", type: "quiz", name: "Kiểm tra kiến thức 2", desc: "Tổng hợp Buổi 2", quiz: { pick: [{ obj: "2", n: 8 }], pass: 70 } }
       ]
     },
     {
-      id: 3,
-      name: "Tinh chỉnh prompt, xác minh độ chính xác và nhận diện thiên lệch",
-      summary: "Buổi 3 nâng cấp kỹ năng: tinh chỉnh prompt qua nhiều vòng, đưa thêm tài liệu đầu vào để câu trả lời bám nguồn, kiểm chứng thông tin và nhận diện các dạng thiên lệch trong đầu ra của AI.",
+      id: 3, name: "Buổi 3. Tinh chỉnh và xác minh", nav: "Buổi 3. Tinh chỉnh và xác minh",
+      sub: "Tinh chỉnh prompt, xác minh và nhận diện thiên lệch",
+      summary: "Khi kết quả chưa như ý, bạn học cách chẩn đoán prompt còn thiếu gì, bổ sung đúng chỗ, rồi kiểm chứng trước khi tin và dùng.",
+      bullets: [
+        "Bốn điểm cần soát khi đầu ra chưa đạt: nội dung, giọng văn, vai trò, ngữ cảnh.",
+        "Bổ sung đầu vào: ví dụ mẫu, bảng thuật ngữ, khuôn mẫu, tài liệu, lịch sử trò chuyện.",
+        "Các kỹ thuật: zero-shot, few-shot, chain-of-thought, self-consistency, prompt chaining.",
+        "Prompt ngược: để AI đặt câu hỏi cho bạn trước khi làm.",
+        "Quy trình xác minh: phân loại thông tin, đối chiếu nguồn, soát logic, ghi nguồn.",
+        "Thiên lệch trong đầu ra: từ đâu ra và cách giảm."
+      ],
       activities: [
-        { id: "v3", type: "video", name: "[Buổi 3] – Tinh chỉnh prompt, xác minh độ chính xác và nhận diện thiên lệch", page: "l3" },
+        { id: "l3-1", type: "page", name: "[Buổi 3] Tinh chỉnh prompt, xác minh và nhận diện thiên lệch", page: "l3", mins: 25, obj: ["3.1", "3.2", "3.3", "3.4", "3.5", "4.1"] },
         { id: "lbl3", type: "label", name: "Bài kiểm tra:" },
-        { id: "a3", type: "assign", name: "Assignment 3", page: "a3" },
-        { id: "kt3", type: "quiz", name: "Kiểm tra kiến thức 3", quiz: { pick: [{ cat: "s3", n: 10 }] } }
+        { id: "a-3", type: "assign", name: "Bài tập 3. Nhật ký tinh chỉnh và xác minh", page: "a3" },
+        { id: "k3", type: "quiz", name: "Kiểm tra kiến thức 3", desc: "Tổng hợp Buổi 3", quiz: { pick: [{ obj: "3", n: 8 }], pass: 70 } }
       ]
     },
     {
-      id: 4,
-      name: "Pháp lý, quyền riêng tư, rủi ro, tác động xã hội",
-      summary: "Buổi 4 bàn về mặt trái của AI tạo sinh: bản quyền, dữ liệu cá nhân, liêm chính học thuật, deepfake, tin giả và trách nhiệm của người dùng khi đưa AI vào học tập và công việc.",
+      id: 4, name: "Buổi 4. Pháp lý, rủi ro, xã hội", nav: "Buổi 4. Pháp lý, rủi ro, xã hội",
+      sub: "Dùng AI an toàn, minh bạch và có trách nhiệm",
+      summary: "Buổi cuối nhìn vào những gì có thể đi sai khi dùng AI thiếu cẩn trọng, và các thói quen giúp bạn tránh rắc rối.",
+      bullets: [
+        "Sở hữu trí tuệ: hỏi quyền, ghi nguồn, không dùng tác phẩm của người khác khi chưa được phép.",
+        "Dữ liệu cá nhân: phân loại mức nhạy cảm, ẩn danh hóa, giới hạn người được xem.",
+        "Rủi ro: tin sai, deepfake, lừa đảo, giả danh.",
+        "Quy trình kiểm soát bốn bước: nhận diện, kiểm chứng, điều chỉnh, xác nhận.",
+        "Tác động xã hội: lợi ích và mặt trái."
+      ],
       activities: [
-        { id: "v4", type: "video", name: "[Buổi 4] – Pháp lý, quyền riêng tư, rủi ro, tác động xã hội", page: "l4" },
+        { id: "l4-1", type: "page", name: "[Buổi 4] Pháp lý, quyền riêng tư, rủi ro và tác động xã hội", page: "l4", mins: 25, obj: ["4.1", "4.2", "4.3", "4.4", "4.5"] },
         { id: "lbl4", type: "label", name: "Bài kiểm tra:" },
-        { id: "a4", type: "assign", name: "Assignment 4", page: "a4" },
-        { id: "kt4", type: "quiz", name: "Kiểm tra kiến thức 4", quiz: { pick: [{ cat: "s4", n: 10 }] } }
+        { id: "a-4", type: "assign", name: "Bài tập 4. Quy tắc dùng AI cho nhóm", page: "a4" },
+        { id: "k4", type: "quiz", name: "Kiểm tra kiến thức 4", desc: "Tổng hợp Buổi 4", quiz: { pick: [{ obj: "4", n: 8 }], pass: 70 } }
       ]
     },
     {
-      id: 5,
-      name: "Phần luyện thi",
-      summary: "Làm đủ 4 bài luyện thi dưới đây, mỗi bài cần đạt từ 90% trở lên. Mỗi bài giới hạn 60 phút, tính điểm theo lần làm cao nhất, câu hỏi được rút ngẫu nhiên từ ngân hàng nên mỗi lần làm sẽ khác nhau.",
+      id: 5, name: "Luyện thi", nav: "Luyện thi",
+      sub: "Bốn quiz theo lĩnh vực và một bài thi mô phỏng",
+      summary: "Đạt từ 90% ở cả bốn quiz rồi hãy chuyển sang bài thi mô phỏng.",
+      bullets: [
+        "Quiz 1 đến 4: mỗi quiz bám một lĩnh vực của kỳ thi, câu hỏi rút ngẫu nhiên.",
+        "Thi mô phỏng: 45 câu trong 50 phút, trộn đủ bốn lĩnh vực."
+      ],
       activities: [
-        { id: "quiz1", type: "quiz", name: "Quiz 1", quiz: { pick: [{ cat: "s1", n: 15 }], timeLimit: 60, pass: 90 } },
-        { id: "quiz2", type: "quiz", name: "Quiz 2", quiz: { pick: [{ cat: "s2", n: 15 }], timeLimit: 60, pass: 90 } },
-        { id: "quiz3", type: "quiz", name: "Quiz 3", quiz: { pick: [{ cat: "s3", n: 15 }], timeLimit: 60, pass: 90 } },
-        { id: "quiz4", type: "quiz", name: "Quiz 4", quiz: { pick: [{ cat: "s4", n: 15 }], timeLimit: 60, pass: 90 } }
+        { id: "e1", type: "quiz", name: "Quiz 1", desc: "Lĩnh vực 1: Nền tảng AI tạo sinh", quiz: { pick: [{ obj: "1", n: 12 }], pass: 90, timeLimit: 15 } },
+        { id: "e2", type: "quiz", name: "Quiz 2", desc: "Lĩnh vực 2: Prompt cơ bản", quiz: { pick: [{ obj: "2", n: 12 }], pass: 90, timeLimit: 15 } },
+        { id: "e3", type: "quiz", name: "Quiz 3", desc: "Lĩnh vực 3: Tinh chỉnh và xác minh", quiz: { pick: [{ obj: "3", n: 12 }], pass: 90, timeLimit: 15 } },
+        { id: "e4", type: "quiz", name: "Quiz 4", desc: "Lĩnh vực 4: Pháp lý, rủi ro, xã hội", quiz: { pick: [{ obj: "4", n: 12 }], pass: 90, timeLimit: 15 } },
+        { id: "mock", type: "quiz", name: "Thi mô phỏng", desc: "45 câu rút ngẫu nhiên từ cả 4 lĩnh vực",
+          note: "Đồng hồ vẫn chạy khi bạn rời trang. Hết giờ, bài được nộp tự động.",
+          quiz: { pick: [{ obj: "1", n: 12 }, { obj: "2", n: 11 }, { obj: "3", n: 11 }, { obj: "4", n: 11 }], pass: 80, timeLimit: 50 } }
       ]
     },
     {
-      id: 6,
-      name: "SỬ DỤNG AI TRONG ZOOM",
-      summary: "",
+      id: 6, name: "Ngân hàng câu hỏi", nav: "Ngân hàng câu hỏi",
+      sub: "4 bộ × 30 câu, phủ đủ 20 mục tiêu thi",
+      summary: "Mỗi bộ gồm câu tình huống ở nhiều dạng: chọn một, chọn nhiều, đúng/sai, ghép cặp.",
+      bullets: [
+        "Nên làm sau khi học xong buổi tương ứng.",
+        "Làm xong thì vào Luyện điểm yếu để ôn lại các câu sai."
+      ],
       activities: [
-        { id: "z1", type: "page", name: "Tích hợp Zoom trên LMS", page: "z1" },
-        { id: "z2", type: "page", name: "Sử dụng chức năng cơ bản trong Zoom", page: "z2" },
-        { id: "z3", type: "page", name: "Sử dụng AI trong cuộc họp Zoom", page: "z3" },
-        { id: "z4", type: "page", name: "Zoom Canvas kết hợp AI soạn thảo và chuẩn bị bài giảng", page: "z4" }
+        { id: "b1", type: "quiz", name: "Ngân hàng lĩnh vực 1", desc: "Nền tảng AI tạo sinh", quiz: { pick: [{ obj: "1", n: 30 }], pass: 90 } },
+        { id: "b2", type: "quiz", name: "Ngân hàng lĩnh vực 2", desc: "Prompt cơ bản", quiz: { pick: [{ obj: "2", n: 30 }], pass: 90 } },
+        { id: "b3", type: "quiz", name: "Ngân hàng lĩnh vực 3", desc: "Tinh chỉnh và xác minh", quiz: { pick: [{ obj: "3", n: 30 }], pass: 90 } },
+        { id: "b4", type: "quiz", name: "Ngân hàng lĩnh vực 4", desc: "Pháp lý, rủi ro, xã hội", quiz: { pick: [{ obj: "4", n: 30 }], pass: 90 } },
+        { id: "glossary", type: "page", name: "Bảng thuật ngữ Anh – Việt", page: "glossary", mins: 10, obj: ["1.2", "3.3", "4.3"] }
+      ]
+    },
+    {
+      id: 7, name: "AI trong Zoom", nav: "AI trong Zoom",
+      activities: [
+        { id: "z-1", type: "page", name: "Dùng Zoom cùng LMS", page: "z1" },
+        { id: "z-2", type: "page", name: "Chức năng cơ bản trong Zoom", page: "z2" },
+        { id: "z-3", type: "page", name: "AI trong cuộc họp Zoom", page: "z3" },
+        { id: "z-4", type: "page", name: "Dùng AI soạn bài giảng cho buổi Zoom", page: "z4" }
       ]
     }
   ]
 };
 
+/* 20 mục tiêu thi, chia 4 lĩnh vực */
+window.OBJECTIVES = [
+  { id: "1.1", name: "Định nghĩa AI tạo sinh" },
+  { id: "1.2", name: "Quy trình tạo đầu ra" },
+  { id: "1.3", name: "Loại đầu vào và đầu ra" },
+  { id: "1.4", name: "Tùy biến mô hình cho tác vụ riêng" },
+  { id: "1.5", name: "Chọn công cụ phù hợp" },
+  { id: "1.6", name: "Hạn chế của AI tạo sinh" },
+  { id: "2.1", name: "Prompt lấy thông tin văn bản" },
+  { id: "2.2", name: "Prompt chuyển đổi nội dung" },
+  { id: "2.3", name: "Prompt hình ảnh" },
+  { id: "2.4", name: "Prompt video" },
+  { id: "3.1", name: "Cải thiện prompt" },
+  { id: "3.2", name: "Bổ sung đầu vào" },
+  { id: "3.3", name: "Kỹ thuật prompt phổ biến" },
+  { id: "3.4", name: "Prompt ngược" },
+  { id: "3.5", name: "Xác minh độ chính xác" },
+  { id: "4.1", name: "Thiên lệch trong đầu ra" },
+  { id: "4.2", name: "Hệ quả pháp lý" },
+  { id: "4.3", name: "Quyền riêng tư dữ liệu" },
+  { id: "4.4", name: "Rủi ro khi sử dụng" },
+  { id: "4.5", name: "Tác động xã hội" }
+];
+
+var VIDEO_NOTE = '<p class="video-note">Video bài giảng của phần này chỉ xem được trên LMS chính thức của khóa học. Trang này là ghi chú ôn tập đi kèm.</p>';
+
 /* Ghi chú ôn tập (tự biên soạn) */
 window.PAGES = {
-  objectives: `
-<h3>Mục tiêu của các bài luyện thi</h3>
-<p>Sau khi hoàn thành khóa học, người học cần:</p>
-<ol>
-  <li>Giải thích được AI tạo sinh là gì, khác gì với AI phân loại truyền thống, và các giai đoạn tạo ra một mô hình ngôn ngữ lớn.</li>
-  <li>Phân biệt các họ mô hình (Transformer/LLM, diffusion, GAN, VAE, đa phương thức) và dùng đúng thuật ngữ: token, tham số, context window, temperature, ảo giác.</li>
-  <li>Chọn được công cụ phù hợp dựa trên loại đầu vào, đầu ra và nhiệm vụ.</li>
-  <li>Viết prompt có cấu trúc rõ ràng, áp dụng zero-shot, few-shot, suy luận từng bước và chia nhỏ nhiệm vụ.</li>
-  <li>Tinh chỉnh prompt qua nhiều vòng, cung cấp tài liệu đầu vào, kiểm chứng thông tin và nhận diện thiên lệch.</li>
-  <li>Nhận biết rủi ro pháp lý, quyền riêng tư, liêm chính học thuật và tác động xã hội khi dùng AI.</li>
-</ol>
-<p>Bốn bài <b>Quiz 1 – Quiz 4</b> trong <i>Phần luyện thi</i> tương ứng với bốn buổi học. Mỗi bài cần đạt <b>≥ 90%</b>.</p>`,
-
   guide: `
-<h3>Hướng dẫn làm bài luyện thi</h3>
+<p>Khóa ôn tập gồm 4 buổi, mỗi buổi ứng với một lĩnh vực của kỳ thi <b>Generative AI Foundations</b>. Mọi câu hỏi đều được gắn mã mục tiêu thi (ví dụ 2.3), nên sau mỗi lần làm bài bạn biết rõ mình hổng ở đâu.</p>
+<h3>Lộ trình gợi ý</h3>
+<ol>
+  <li>Đọc ghi chú từng phần (video gốc xem trên LMS chính thức).</li>
+  <li>Làm ngay bài trắc nghiệm ngắn sau mỗi phần. Mức đạt 70%.</li>
+  <li>Cuối buổi: làm bài tập và bài Kiểm tra kiến thức.</li>
+  <li>Làm 4 Quiz trong mục Luyện thi. Mức đạt 90%.</li>
+  <li>Làm 4 bộ Ngân hàng lĩnh vực (mỗi bộ 30 câu).</li>
+  <li>Vào <a href="#/drill">Luyện điểm yếu</a> để ôn các câu từng sai.</li>
+  <li>Làm Thi mô phỏng nhiều lần đến khi ổn định từ 80% trở lên.</li>
+</ol>
+<h3>Bài thi thật diễn ra thế nào</h3>
+<table class="generaltable">
+  <tr><th>Bước</th><th>Bạn cần làm</th></tr>
+  <tr><td>Đọc hướng dẫn</td><td>Đọc kỹ quy định trước khi bấm bắt đầu; lúc này đồng hồ chưa tính.</td></tr>
+  <tr><td>Làm bài</td><td>Khoảng 50 phút. Được quay lại câu trước và gắn cờ câu muốn xem lại.</td></tr>
+  <tr><td>Trang tổng kết</td><td>Kiểm tra câu chưa trả lời, câu đã gắn cờ. Đồng hồ vẫn chạy cho đến khi nộp.</td></tr>
+  <tr><td>Nộp bài</td><td>Xác nhận nộp; sau đó không sửa được nữa.</td></tr>
+</table>
+<h3>Mẹo làm bài</h3>
 <ul>
-  <li>Mỗi bài có <b>15 câu</b>, rút ngẫu nhiên từ ngân hàng câu hỏi của buổi học tương ứng. Thứ tự đáp án cũng được xáo trộn.</li>
-  <li>Thời gian <b>60 phút</b>, tính từ lúc bấm <i>Bắt đầu làm bài</i>. Đồng hồ không dừng lại; hết giờ bài sẽ tự nộp.</li>
-  <li>Được làm nhiều lần, hệ thống ghi nhận <b>lần cao nhất</b>.</li>
-  <li>Dùng bảng điều hướng bên phải để chuyển câu và <b>gắn cờ</b> câu muốn xem lại.</li>
-  <li>Trước khi nộp, trang <i>Tóm tắt lần làm bài</i> cho biết câu nào chưa trả lời.</li>
-  <li>Sau khi nộp, xem lại từng câu kèm đáp án đúng và giải thích.</li>
+  <li>Câu chọn nhiều: chọn sai bị trừ điểm, nên chỉ chọn khi chắc chắn.</li>
+  <li>Đọc kỹ từ phủ định như "KHÔNG", "ngoại trừ".</li>
+  <li>Đề có thể giữ nguyên thuật ngữ tiếng Anh, xem thêm <a href="#/mod/glossary">Bảng thuật ngữ Anh – Việt</a>.</li>
 </ul>
-<p><b>Gợi ý ôn tập:</b> đọc ghi chú từng phần → làm các bài <i>Trắc nghiệm x.y</i> → làm <i>Kiểm tra kiến thức</i> của buổi → làm Quiz luyện thi.</p>`,
+<p class="muted">Tiến độ và điểm chỉ lưu trên trình duyệt bạn đang dùng.</p>`,
 
   l11: `
-<h3>1. AI tạo sinh là gì?</h3>
-<p><b>AI tạo sinh (Generative AI)</b> là nhóm mô hình AI có khả năng <b>tạo ra nội dung mới</b> (văn bản, hình ảnh, âm thanh, video, mã nguồn...) dựa trên các quy luật đã học từ dữ liệu, theo yêu cầu (prompt) của người dùng.</p>
-<h4>Vị trí trong bức tranh AI</h4>
-<ul>
-  <li><b>Trí tuệ nhân tạo (AI):</b> lĩnh vực rộng nhất, giúp máy thực hiện các việc vốn cần trí thông minh của con người.</li>
-  <li><b>Học máy (Machine Learning):</b> nhánh của AI, máy tự học quy luật từ dữ liệu thay vì được lập trình từng quy tắc.</li>
-  <li><b>Học sâu (Deep Learning):</b> nhánh của học máy, dùng mạng nơ-ron nhiều lớp.</li>
-  <li><b>AI tạo sinh:</b> phần lớn được xây trên học sâu, tập trung vào <i>tạo</i> nội dung.</li>
-</ul>
-<h4>Mô hình sinh và mô hình phân biệt</h4>
+<h3>AI tạo sinh là gì?</h3>
+<p><b>AI tạo sinh</b> là nhóm mô hình có thể <b>tạo ra nội dung mới</b> (văn bản, hình ảnh, âm thanh, video, mã nguồn…) dựa trên những quy luật đã học từ dữ liệu, theo yêu cầu bằng ngôn ngữ tự nhiên của người dùng.</p>
+<h4>Đặt cạnh các loại AI khác</h4>
+<p>Cách phân biệt nhanh: hỏi xem đầu ra của hệ thống là gì.</p>
 <table class="generaltable">
-  <tr><th></th><th>Mô hình phân biệt (discriminative)</th><th>Mô hình sinh (generative)</th></tr>
-  <tr><td>Học gì</td><td>Ranh giới giữa các lớp</td><td>Phân phối của dữ liệu</td></tr>
-  <tr><td>Đầu ra</td><td>Nhãn / dự đoán: "spam" hay "không spam"</td><td>Mẫu dữ liệu mới: một email, một bức ảnh</td></tr>
-  <tr><td>Ví dụ</td><td>Lọc thư rác, chấm điểm tín dụng</td><td>Chatbot, tạo ảnh từ mô tả</td></tr>
+  <tr><th>Loại</th><th>Đầu ra điển hình</th><th>Ví dụ</th></tr>
+  <tr><td>Tạo sinh</td><td>Nội dung mới</td><td>Soạn thư mời, vẽ ảnh minh họa</td></tr>
+  <tr><td>Dự đoán</td><td>Một con số hay khả năng xảy ra</td><td>Dự báo doanh số tháng tới</td></tr>
+  <tr><td>Phân biệt</td><td>Nhãn cho mẫu có sẵn</td><td>Lọc thư rác, phân loại ảnh</td></tr>
+  <tr><td>Phân tích</td><td>Quy luật, nhóm, điểm bất thường</td><td>Phân nhóm khách hàng</td></tr>
+  <tr><td>Thống kê</td><td>Mô tả, kiểm định trên dữ liệu</td><td>Tính trung bình, tương quan</td></tr>
 </table>
-<h4>Đặc điểm quan trọng</h4>
+<p>Thực tế nhiều sản phẩm kết hợp nhiều loại: một trợ lý bán hàng có thể dự đoán nhu cầu rồi dùng AI tạo sinh để soạn lời chào phù hợp.</p>
+<h4>Quan hệ AI ⊃ Học máy ⊃ Học sâu</h4>
 <ul>
-  <li>Mô hình ngôn ngữ tạo văn bản bằng cách <b>dự đoán token tiếp theo</b> có xác suất cao dựa trên ngữ cảnh.</li>
-  <li>Quá trình sinh có tính <b>xác suất</b>, nên cùng một câu hỏi có thể cho câu trả lời khác nhau.</li>
-  <li>Mô hình không "biết" sự thật như con người; nó tạo ra nội dung <i>nghe hợp lý</i>, nên vẫn có thể sai.</li>
-</ul>`,
+  <li><b>AI:</b> lĩnh vực rộng nhất, máy làm những việc vốn cần trí thông minh.</li>
+  <li><b>Học máy:</b> máy tự rút quy luật từ dữ liệu thay vì được viết sẵn từng luật.</li>
+  <li><b>Học sâu:</b> học máy bằng mạng nơ-ron nhiều lớp; phần lớn AI tạo sinh hiện nay dựa trên học sâu.</li>
+</ul>
+<h4>Ghi nhớ</h4>
+<ul>
+  <li>Mô hình ngôn ngữ sinh chữ bằng cách <b>đoán token tiếp theo</b> hợp lý nhất theo ngữ cảnh.</li>
+  <li>Việc sinh mang tính <b>xác suất</b>: cùng câu hỏi có thể ra câu trả lời khác nhau.</li>
+  <li>Mô hình không "biết" sự thật như con người, nên nội dung nghe hợp lý vẫn có thể sai.</li>
+</ul>
+${VIDEO_NOTE}`,
 
   l12: `
-<h3>2. Quy trình tạo ra và vận hành AI tạo sinh</h3>
+<h3>AI tạo sinh tạo đầu ra như thế nào</h3>
 <ol>
-  <li><b>Thu thập và làm sạch dữ liệu:</b> văn bản, hình ảnh, mã... với khối lượng rất lớn; lọc trùng lặp, nội dung độc hại, dữ liệu kém chất lượng.</li>
-  <li><b>Token hóa (tokenization):</b> chia văn bản thành các đơn vị nhỏ (token) như từ hoặc mảnh từ, rồi chuyển thành số.</li>
-  <li><b>Tiền huấn luyện (pre-training):</b> mô hình học quy luật ngôn ngữ chung từ dữ liệu khổng lồ chưa gán nhãn, thường bằng nhiệm vụ đoán token tiếp theo. Đây là giai đoạn tốn kém tài nguyên tính toán nhất.</li>
-  <li><b>Tinh chỉnh (fine-tuning):</b> huấn luyện thêm trên dữ liệu chọn lọc (ví dụ cặp chỉ dẫn – câu trả lời mẫu) để mô hình biết làm theo yêu cầu.</li>
-  <li><b>Căn chỉnh bằng phản hồi của con người (RLHF):</b> người đánh giá so sánh, xếp hạng các câu trả lời; mô hình được tối ưu để hữu ích, trung thực và an toàn hơn.</li>
-  <li><b>Đánh giá và triển khai:</b> kiểm tra chất lượng, an toàn rồi đưa vào sản phẩm.</li>
-  <li><b>Suy luận (inference):</b> mỗi lần người dùng gửi prompt, mô hình đã huấn luyện xong sẽ sinh đầu ra. Trọng số mô hình <b>không thay đổi</b> trong lúc trò chuyện.</li>
+  <li><b>Gom và làm sạch dữ liệu:</b> lượng lớn văn bản, ảnh, mã…; loại trùng lặp, nội dung độc hại, dữ liệu kém.</li>
+  <li><b>Token hóa:</b> cắt văn bản thành token (từ hoặc mảnh từ) rồi đổi thành số.</li>
+  <li><b>Tiền huấn luyện:</b> mô hình học quy luật chung từ dữ liệu khổng lồ chưa gán nhãn, chủ yếu bằng việc đoán token tiếp theo. Tốn nhiều tài nguyên tính toán nhất.</li>
+  <li><b>Tinh chỉnh:</b> học thêm trên dữ liệu chọn lọc (cặp yêu cầu – câu trả lời mẫu) để biết làm theo hướng dẫn.</li>
+  <li><b>Căn chỉnh bằng phản hồi của con người (RLHF):</b> người đánh giá xếp hạng câu trả lời, mô hình được tối ưu để hữu ích và an toàn hơn.</li>
+  <li><b>Suy luận:</b> mỗi lần bạn gửi prompt, mô hình đã huấn luyện xong sinh đầu ra. Trọng số không đổi trong lúc trò chuyện.</li>
 </ol>
-<h4>Lưu ý</h4>
+<h4>Vì sao đầu ra có thể sai</h4>
 <ul>
-  <li><b>Mốc dữ liệu (knowledge cutoff):</b> mô hình không biết các sự kiện sau thời điểm dữ liệu huấn luyện kết thúc, trừ khi được kết nối công cụ tìm kiếm.</li>
-  <li>Chất lượng mô hình phụ thuộc vào <b>chất lượng và độ đa dạng dữ liệu</b>, <b>quy mô mô hình và tài nguyên tính toán</b>, cùng <b>phương pháp tinh chỉnh và đánh giá</b>.</li>
-</ul>`,
+  <li><b>Ảo giác (hallucination):</b> mô hình ghép ra thông tin trôi chảy nhưng không có thật, ví dụ trích dẫn hay số liệu bịa.</li>
+  <li><b>Thiếu nhất quán:</b> hỏi lại cùng câu có thể được kết luận khác.</li>
+  <li><b>Kiến thức lỗi thời:</b> mô hình không biết sự kiện sau <i>mốc dữ liệu</i> (knowledge cutoff) nếu không có công cụ tra cứu.</li>
+  <li><b>Phản chiếu dữ liệu:</b> sai lệch hoặc định kiến trong dữ liệu huấn luyện có thể lộ ra ở đầu ra.</li>
+</ul>
+<p>Hệ quả: coi đầu ra là <b>bản nháp</b>, luôn có người kiểm tra trước khi dùng cho việc quan trọng.</p>
+${VIDEO_NOTE}`,
 
   l13: `
-<h3>3. Các loại mô hình và thuật ngữ</h3>
-<h4>Các họ mô hình</h4>
+<h3>Các loại mô hình và thuật ngữ</h3>
+<h4>Bốn họ mô hình</h4>
 <ul>
-  <li><b>Transformer / Mô hình ngôn ngữ lớn (LLM):</b> kiến trúc dùng cơ chế "attention" để xử lý quan hệ giữa các token; nền tảng của hầu hết chatbot hiện nay.</li>
-  <li><b>Mô hình khuếch tán (diffusion):</b> tạo ảnh bằng cách bắt đầu từ nhiễu ngẫu nhiên và khử nhiễu dần theo mô tả.</li>
-  <li><b>GAN (Generative Adversarial Network):</b> hai mạng cạnh tranh nhau, gồm bộ sinh tạo mẫu giả và bộ phân biệt cố nhận ra mẫu giả.</li>
-  <li><b>VAE (Variational Autoencoder):</b> nén dữ liệu vào một không gian tiềm ẩn rồi giải nén để tạo mẫu mới.</li>
-  <li><b>Mô hình đa phương thức (multimodal):</b> nhận và/hoặc tạo nhiều loại dữ liệu, ví dụ văn bản và hình ảnh.</li>
+  <li><b>Transformer:</b> dùng cơ chế attention để nắm quan hệ giữa các token; nền của các mô hình ngôn ngữ lớn (LLM).</li>
+  <li><b>Diffusion:</b> bắt đầu từ ảnh nhiễu rồi khử nhiễu từng bước theo mô tả; phổ biến trong tạo ảnh, video.</li>
+  <li><b>GAN:</b> bộ sinh tạo mẫu giả, bộ phân biệt cố bắt lỗi; hai bên cùng tiến bộ.</li>
+  <li><b>VAE:</b> nén dữ liệu vào không gian tiềm ẩn rồi giải nén để tạo mẫu mới.</li>
 </ul>
-<h4>Thuật ngữ cần nhớ</h4>
+<h4>Tùy biến mô hình cho tác vụ riêng</h4>
+<table class="generaltable">
+  <tr><th>Cách</th><th>Làm gì</th><th>Khi nào dùng</th></tr>
+  <tr><td>Hướng dẫn hệ thống / trợ lý tùy chỉnh</td><td>Đặt sẵn vai trò, quy tắc, giọng văn</td><td>Muốn mọi lần trả lời theo cùng một khuôn</td></tr>
+  <tr><td>RAG (truy xuất rồi sinh)</td><td>Tìm đoạn tài liệu liên quan rồi đưa vào prompt</td><td>Cần trả lời theo tài liệu nội bộ, cập nhật thường xuyên</td></tr>
+  <tr><td>Tinh chỉnh (fine-tuning)</td><td>Huấn luyện thêm trên dữ liệu riêng</td><td>Cần phong cách hoặc tác vụ chuyên biệt lặp lại nhiều</td></tr>
+</table>
+<h4>Thuật ngữ</h4>
 <table class="generaltable">
   <tr><th>Thuật ngữ</th><th>Ý nghĩa</th></tr>
-  <tr><td>Prompt</td><td>Đầu vào / chỉ dẫn người dùng đưa cho mô hình</td></tr>
-  <tr><td>Token</td><td>Đơn vị văn bản nhỏ mà mô hình xử lý</td></tr>
-  <tr><td>Tham số (parameters)</td><td>Các trọng số mô hình học được trong quá trình huấn luyện</td></tr>
-  <tr><td>Context window</td><td>Số token tối đa mô hình xử lý trong một lần (prompt + lịch sử + đầu ra)</td></tr>
-  <tr><td>Temperature</td><td>Mức ngẫu nhiên khi sinh: cao thì đa dạng, sáng tạo; thấp thì ổn định, nhất quán</td></tr>
-  <tr><td>Ảo giác (hallucination)</td><td>Thông tin nghe hợp lý nhưng sai hoặc bịa đặt</td></tr>
-  <tr><td>Embedding</td><td>Vectơ số biểu diễn ý nghĩa của văn bản, dùng để tìm kiếm theo ngữ nghĩa</td></tr>
-</table>`,
+  <tr><td>Prompt</td><td>Yêu cầu, chỉ dẫn đưa cho mô hình</td></tr>
+  <tr><td>Token</td><td>Đơn vị văn bản nhỏ mô hình xử lý</td></tr>
+  <tr><td>Tham số</td><td>Trọng số mô hình học được</td></tr>
+  <tr><td>Context window</td><td>Số token tối đa xử lý trong một lần</td></tr>
+  <tr><td>Temperature</td><td>Độ ngẫu nhiên khi sinh: cao thì đa dạng, thấp thì ổn định</td></tr>
+  <tr><td>Embedding</td><td>Vectơ số biểu diễn ý nghĩa, dùng tìm kiếm theo nghĩa</td></tr>
+  <tr><td>Đa phương thức</td><td>Xử lý nhiều loại dữ liệu: chữ, ảnh, tiếng…</td></tr>
+</table>
+${VIDEO_NOTE}`,
 
   l14: `
-<h3>4. Đầu vào, đầu ra và nhiệm vụ</h3>
-<h4>Ghép loại đầu vào với loại đầu ra</h4>
+<h3>Đầu vào, đầu ra và chọn công cụ</h3>
 <table class="generaltable">
   <tr><th>Kiểu</th><th>Ví dụ</th></tr>
-  <tr><td>Text → Text</td><td>Viết, tóm tắt, dịch, trả lời câu hỏi</td></tr>
-  <tr><td>Text → Image</td><td>Tạo ảnh minh họa từ mô tả</td></tr>
-  <tr><td>Image → Text</td><td>Mô tả ảnh, đọc biểu đồ</td></tr>
-  <tr><td>Speech → Text</td><td>Chép lời cuộc họp</td></tr>
-  <tr><td>Text → Speech</td><td>Đọc văn bản thành giọng nói</td></tr>
-  <tr><td>Text → Code</td><td>Sinh hoặc giải thích mã nguồn</td></tr>
+  <tr><td>Chữ → chữ</td><td>Viết, tóm tắt, dịch, hỏi đáp</td></tr>
+  <tr><td>Chữ → ảnh</td><td>Ảnh minh họa từ mô tả</td></tr>
+  <tr><td>Ảnh → chữ</td><td>Mô tả ảnh, đọc biểu đồ</td></tr>
+  <tr><td>Tiếng → chữ</td><td>Chép lời cuộc họp</td></tr>
+  <tr><td>Chữ → tiếng</td><td>Đọc văn bản thành giọng nói</td></tr>
+  <tr><td>Chữ → video</td><td>Đoạn phim ngắn theo kịch bản</td></tr>
+  <tr><td>Chữ → mã</td><td>Sinh hoặc giải thích mã nguồn</td></tr>
 </table>
-<h4>Các nhiệm vụ thường gặp</h4>
-<ul>
-  <li><b>Tạo nội dung:</b> bản nháp email, bài đăng, kịch bản.</li>
-  <li><b>Tóm tắt:</b> rút gọn tài liệu dài thành các ý chính.</li>
-  <li><b>Phân loại:</b> gán nhãn (tích cực / tiêu cực, chủ đề...).</li>
-  <li><b>Trích xuất thông tin:</b> lấy các trường cụ thể (tên, ngày, số tiền) thành bảng.</li>
-  <li><b>Biến đổi:</b> dịch, đổi giọng văn, đổi định dạng.</li>
-  <li><b>Hỏi đáp trên tài liệu:</b> trả lời dựa trên nguồn được cung cấp, có trích dẫn.</li>
-</ul>
-<h4>Tiêu chí chọn công cụ</h4>
+<h4>Nhiệm vụ thường gặp</h4>
+<p>Tạo nội dung, tóm tắt, phân loại, trích xuất thông tin, biến đổi (dịch, đổi giọng), hỏi đáp trên tài liệu.</p>
+<h4>Bốn câu hỏi khi chọn công cụ</h4>
 <ol>
-  <li>Hỗ trợ đúng loại đầu vào / đầu ra cần thiết (đọc tệp? tạo ảnh? giọng nói?).</li>
-  <li>Chính sách bảo mật và lưu trữ dữ liệu; quy định của tổ chức.</li>
-  <li>Độ chính xác, khả năng trích dẫn nguồn, mốc dữ liệu.</li>
-  <li>Chi phí, giới hạn sử dụng, ngôn ngữ hỗ trợ.</li>
+  <li><b>Mục đích:</b> công cụ có nhận đúng loại đầu vào và trả đúng loại đầu ra mình cần không?</li>
+  <li><b>Riêng tư:</b> dữ liệu có bị lưu, bị dùng để huấn luyện không? Tổ chức có cho phép không?</li>
+  <li><b>Chất lượng:</b> độ chính xác, khả năng trích nguồn, mốc dữ liệu, hỗ trợ tiếng Việt.</li>
+  <li><b>Chi phí:</b> giá, hạn mức sử dụng, thời gian chờ.</li>
 </ol>
-<p>Luôn coi đầu ra là <b>bản nháp</b>: con người kiểm tra trước khi dùng cho quyết định quan trọng.</p>`,
+${VIDEO_NOTE}`,
 
   l21: `
-<h3>Kỹ thuật câu lệnh cơ bản (1): Cấu trúc một prompt tốt</h3>
-<p>Một prompt rõ ràng thường có các thành phần sau (không bắt buộc đủ tất cả):</p>
+<h3>Prompt cho văn bản</h3>
+<h4>Khung sáu thành phần</h4>
 <table class="generaltable">
-  <tr><th>Thành phần</th><th>Câu hỏi cần trả lời</th><th>Ví dụ</th></tr>
-  <tr><td>Vai trò</td><td>AI nên đóng vai ai?</td><td>"Bạn là chuyên viên tuyển sinh..."</td></tr>
-  <tr><td>Bối cảnh / đối tượng</td><td>Tình huống, người đọc là ai?</td><td>"...cho học sinh lớp 12 chưa biết về ngành"</td></tr>
-  <tr><td>Nhiệm vụ</td><td>Cần làm chính xác việc gì?</td><td>"Viết email mời dự ngày hội tư vấn"</td></tr>
-  <tr><td>Định dạng</td><td>Kết quả trình bày thế nào?</td><td>"Bảng 3 cột", "5 gạch đầu dòng", "150 từ"</td></tr>
-  <tr><td>Ràng buộc</td><td>Giới hạn, điều cần tránh?</td><td>"Không dùng thuật ngữ chuyên ngành"</td></tr>
-  <tr><td>Ví dụ</td><td>Mẫu kết quả mong muốn</td><td>Một đoạn mẫu có giọng văn cần theo</td></tr>
+  <tr><th>Thành phần</th><th>Câu hỏi tự đặt</th><th>Ví dụ</th></tr>
+  <tr><td>Vai trò</td><td>AI đóng vai ai?</td><td>"Bạn là trợ giảng môn kinh tế vi mô"</td></tr>
+  <tr><td>Nhiệm vụ</td><td>Cần làm chính xác việc gì?</td><td>"Soạn 5 câu hỏi ôn tập"</td></tr>
+  <tr><td>Ngữ cảnh</td><td>Tình huống, người đọc?</td><td>"cho sinh viên năm nhất, trước kỳ thi giữa kỳ"</td></tr>
+  <tr><td>Dữ liệu</td><td>Tư liệu đi kèm?</td><td>Đoạn bài giảng dán bên dưới, đặt trong dấu """</td></tr>
+  <tr><td>Định dạng</td><td>Trình bày thế nào?</td><td>"Bảng 3 cột: câu hỏi, đáp án, giải thích"</td></tr>
+  <tr><td>Tiêu chí</td><td>Thế nào là đạt?</td><td>"Mỗi câu dưới 30 từ, không đánh đố"</td></tr>
 </table>
-<h4>Mẹo</h4>
+<h4>Prompt lấy thông tin</h4>
 <ul>
-  <li>Dùng <b>dấu phân cách</b> như <code>"""</code> hoặc <code>###</code> để tách chỉ dẫn với văn bản cần xử lý.</li>
-  <li>Prompt mơ hồ ("viết gì đó về marketing") sẽ cho kết quả chung chung. Càng cụ thể càng tốt.</li>
-  <li>Nêu rõ định dạng đầu ra giúp dùng được ngay, đỡ phải sửa lại.</li>
-</ul>`,
+  <li>Hỏi cụ thể, nêu phạm vi và độ sâu mong muốn.</li>
+  <li>Yêu cầu nêu nguồn hoặc nói rõ khi không chắc.</li>
+  <li>Dùng dấu phân cách để tách chỉ dẫn với tư liệu.</li>
+</ul>
+<h4>Prompt chuyển đổi nội dung</h4>
+<ul>
+  <li><b>Đổi định dạng:</b> đoạn văn → bảng, ghi chú → email, biên bản → danh sách việc cần làm.</li>
+  <li><b>Biên tập:</b> rút gọn, sửa lỗi, đổi giọng (trang trọng / thân thiện), giữ nguyên ý.</li>
+  <li><b>Dịch:</b> nêu ngôn ngữ đích, đối tượng đọc, thuật ngữ cần giữ nguyên.</li>
+  <li><b>Cá nhân hóa:</b> chỉnh nội dung cho từng nhóm người đọc (tuổi, trình độ, nhu cầu).</li>
+</ul>
+<h4>Soát đầu ra</h4>
+<p>Đúng sự thật chưa? Có lộ thông tin cá nhân không? Có câu nào dễ gây hiểu lầm không?</p>
+${VIDEO_NOTE}`,
 
   l22: `
-<h3>Kỹ thuật câu lệnh cơ bản (2): Các kỹ thuật</h3>
+<h3>Prompt cho hình ảnh và video</h3>
+<h4>Ảnh: năm yếu tố</h4>
 <ul>
-  <li><b>Zero-shot:</b> giao nhiệm vụ mà không kèm ví dụ. Phù hợp với việc đơn giản, quen thuộc.</li>
-  <li><b>Few-shot:</b> đưa vài cặp ví dụ đầu vào → đầu ra để mô hình bắt chước định dạng, giọng văn. Các ví dụ cần <b>nhất quán</b>.</li>
-  <li><b>Suy luận từng bước (chain-of-thought):</b> yêu cầu mô hình trình bày các bước trung gian; hữu ích cho bài toán nhiều bước, phân tích, lập luận.</li>
-  <li><b>Chia nhỏ nhiệm vụ (prompt chaining):</b> tách việc lớn thành chuỗi prompt nhỏ (lập dàn ý → viết từng phần → rà soát) để kiểm soát chất lượng từng bước.</li>
-  <li><b>Yêu cầu định dạng có cấu trúc:</b> đưa mẫu bảng, tên cột hoặc lược đồ JSON.</li>
-  <li><b>Cho phép hỏi lại:</b> "Nếu thiếu thông tin, hãy hỏi tôi trước khi làm" để giảm giả định sai.</li>
-  <li><b>Lặp lại và phản hồi:</b> khi đầu ra chưa đạt, nói rõ cần sửa gì ("rút ngắn còn 100 từ, thêm số liệu ở đoạn 2") thay vì gửi lại y hệt.</li>
-</ul>`,
+  <li><b>Chủ thể:</b> ai/cái gì, đang làm gì, chi tiết nhận dạng.</li>
+  <li><b>Bối cảnh:</b> địa điểm, thời gian trong ngày, thời tiết, ánh sáng.</li>
+  <li><b>Phong cách:</b> ảnh chụp, màu nước, phẳng tối giản, 3D…; bảng màu.</li>
+  <li><b>Bố cục:</b> góc máy, cỡ cảnh (cận, trung, toàn), tỉ lệ khung hình, khoảng trống cho chữ.</li>
+  <li><b>Mục đích:</b> poster, ảnh bìa mạng xã hội, minh họa slide…, quyết định kích thước và độ chi tiết.</li>
+</ul>
+<p>Ví dụ: <i>"Ảnh chụp cận cảnh một bạn sinh viên đang ghi chú bên laptop trong thư viện, ánh sáng cửa sổ buổi sáng, tông màu ấm, bố cục lệch phải chừa khoảng trống bên trái để đặt tiêu đề, tỉ lệ 16:9, dùng làm ảnh bìa slide."</i></p>
+<h4>Video: thêm yếu tố thời gian</h4>
+<ul>
+  <li><b>Hành động:</b> chuyện gì xảy ra, theo thứ tự nào.</li>
+  <li><b>Chuyển động máy quay:</b> lia ngang, đẩy vào, kéo ra, quay theo nhân vật, cố định.</li>
+  <li><b>Âm thanh:</b> nhạc nền, tiếng động, lời thoại (nếu công cụ hỗ trợ).</li>
+  <li><b>Ràng buộc:</b> thời lượng, tỉ lệ khung, không chữ trên hình, không gương mặt người thật…</li>
+</ul>
+<h4>Lưu ý</h4>
+<ul>
+  <li>Không tạo ảnh/video giả người thật, logo, thương hiệu khi chưa được phép.</li>
+  <li>Kiểm tra chi tiết sai (bàn tay, chữ viết, vật thể méo) trước khi dùng.</li>
+  <li>Ghi chú nội dung do AI tạo khi đăng tải nếu quy định yêu cầu.</li>
+</ul>
+${VIDEO_NOTE}`,
 
   l3: `
-<h3>Tinh chỉnh prompt, xác minh độ chính xác và nhận diện thiên lệch</h3>
-<h4>1. Tinh chỉnh prompt (iterative refinement)</h4>
+<h3>Tinh chỉnh prompt, xác minh và nhận diện thiên lệch</h3>
+<h4>1. Chẩn đoán đầu ra chưa đạt: soát bốn điểm</h4>
+<table class="generaltable">
+  <tr><th>Điểm soát</th><th>Dấu hiệu</th><th>Sửa prompt</th></tr>
+  <tr><td>Nội dung</td><td>Thiếu ý, sai trọng tâm</td><td>Nêu rõ các ý bắt buộc, phạm vi</td></tr>
+  <tr><td>Phong cách</td><td>Giọng sai, quá dài, sai định dạng</td><td>Nêu giọng văn, độ dài, khuôn trình bày</td></tr>
+  <tr><td>Vai trò</td><td>Góc nhìn chung chung</td><td>Giao vai cụ thể, nêu chuyên môn</td></tr>
+  <tr><td>Ngữ cảnh</td><td>Không hợp người đọc / tình huống</td><td>Mô tả người đọc, mục đích, bối cảnh</td></tr>
+</table>
+<p>Mỗi vòng chỉ đổi một yếu tố để biết thay đổi nào có tác dụng.</p>
+<h4>2. Bổ sung đầu vào</h4>
+<ul>
+  <li><b>Ví dụ mẫu</b> cho thấy kết quả mong muốn.</li>
+  <li><b>Bảng thuật ngữ</b> để dịch, viết nhất quán.</li>
+  <li><b>Khuôn mẫu (template)</b> để điền vào.</li>
+  <li><b>Tài liệu tham khảo</b>, kèm yêu cầu "chỉ dựa trên tài liệu này".</li>
+  <li><b>Lịch sử trò chuyện</b>: tận dụng ngữ cảnh đã có, nhưng mở cuộc mới khi đổi chủ đề.</li>
+</ul>
+<h4>3. Kỹ thuật prompt</h4>
+<ul>
+  <li><b>Zero-shot:</b> giao việc không kèm ví dụ.</li>
+  <li><b>Few-shot:</b> kèm vài ví dụ đầu vào → đầu ra, các ví dụ phải nhất quán.</li>
+  <li><b>Chain-of-thought:</b> yêu cầu trình bày từng bước lập luận, hợp với bài nhiều bước.</li>
+  <li><b>Self-consistency:</b> cho mô hình giải nhiều lần theo nhiều cách rồi lấy kết luận xuất hiện nhiều nhất.</li>
+  <li><b>Prompt chaining:</b> chia việc lớn thành chuỗi prompt: dàn ý → viết → rà soát.</li>
+</ul>
+<h4>4. Prompt ngược</h4>
+<p>Thay vì tự đoán mình cần nói gì, hãy để AI hỏi trước: <i>"Trước khi viết, hãy hỏi tôi tối đa 5 câu để làm rõ yêu cầu."</i> Cách này giảm giả định sai, đặc biệt khi bạn chưa rõ mình cần cung cấp thông tin gì.</p>
+<h4>5. Xác minh độ chính xác</h4>
 <ol>
-  <li>Chạy prompt → đánh giá đầu ra theo tiêu chí đã định.</li>
-  <li>Xác định chỗ chưa đạt: thiếu ý, sai giọng, quá dài, sai định dạng...</li>
-  <li>Bổ sung chỉ dẫn hoặc ngữ cảnh, <b>mỗi lần đổi một yếu tố</b> để biết thay đổi nào có tác dụng.</li>
-  <li>Có thể yêu cầu mô hình <b>tự rà soát</b> theo tiêu chí, nhưng người dùng vẫn phải kiểm tra lại.</li>
+  <li><b>Phân loại:</b> tách đầu ra thành sự kiện, số liệu, trích dẫn, ý kiến.</li>
+  <li><b>Đối chiếu:</b> kiểm tra sự kiện và số liệu với nguồn chính thống; kiểm tra trích dẫn có tồn tại thật.</li>
+  <li><b>Soát logic:</b> lập luận có mâu thuẫn, nhảy cóc, tính toán sai không.</li>
+  <li><b>Ghi nguồn:</b> lưu lại nguồn đã đối chiếu để người khác kiểm tra được.</li>
 </ol>
-<h4>2. Thêm đầu vào</h4>
+<p>Giọng văn tự tin <b>không</b> phải bằng chứng là đúng.</p>
+<h4>6. Thiên lệch trong đầu ra</h4>
 <ul>
-  <li>Dán văn bản, tải tệp, đưa số liệu, ví dụ mẫu và tiêu chí đánh giá.</li>
-  <li>Yêu cầu "chỉ dựa trên tài liệu đã cung cấp; nếu không có thông tin thì nói không tìm thấy" để câu trả lời <b>bám nguồn (grounding)</b>.</li>
-  <li>Tài liệu vượt quá context window có thể bị cắt hoặc bỏ sót. Nên chia nhỏ.</li>
-  <li><b>Không</b> đưa mật khẩu, dữ liệu cá nhân nhạy cảm vào prompt.</li>
+  <li><b>Nguồn gốc:</b> dữ liệu huấn luyện phản ánh định kiến xã hội, thiếu cân đối giữa các nhóm, ngôn ngữ, vùng miền.</li>
+  <li><b>Biểu hiện:</b> khuôn mẫu về giới, nghề nghiệp, vùng miền; bỏ sót góc nhìn của nhóm thiểu số.</li>
+  <li><b>Giảm thiểu:</b> yêu cầu nhiều góc nhìn, nêu tiêu chí công bằng, tránh câu hỏi dẫn dắt, có người rà soát trước khi công bố.</li>
 </ul>
-<h4>3. Xác minh độ chính xác</h4>
-<ul>
-  <li>Đối chiếu với nguồn chính thống; tính lại số liệu.</li>
-  <li>Kiểm tra trích dẫn, tài liệu tham khảo có <b>tồn tại thật</b> không. Mô hình có thể bịa tên bài báo, DOI.</li>
-  <li>Giọng văn tự tin, mạch lạc <b>không</b> phải bằng chứng là thông tin đúng.</li>
-  <li>Thông tin thời sự: lưu ý mốc dữ liệu của mô hình.</li>
-</ul>
-<h4>4. Nhận diện thiên lệch (bias)</h4>
-<ul>
-  <li><b>Nguồn gốc:</b> dữ liệu huấn luyện phản ánh định kiến xã hội và sự mất cân đối về nhóm người, ngôn ngữ, khu vực.</li>
-  <li><b>Thiên lệch định kiến:</b> ví dụ "ảnh một giám đốc" hầu như luôn ra nam giới.</li>
-  <li><b>Thiên lệch xác nhận từ phía người dùng:</b> đặt câu hỏi dẫn dắt để AI đồng ý với điều mình đã tin.</li>
-  <li><b>Giảm thiểu:</b> yêu cầu nhiều góc nhìn, nêu tiêu chí công bằng/đa dạng, con người rà soát trước khi công bố.</li>
-</ul>`,
+${VIDEO_NOTE}`,
 
   l4: `
 <h3>Pháp lý, quyền riêng tư, rủi ro và tác động xã hội</h3>
-<h4>1. Quyền riêng tư và dữ liệu cá nhân</h4>
+<h4>1. Sở hữu trí tuệ</h4>
 <ul>
-  <li>Không nhập vào công cụ AI công cộng: số định danh, hồ sơ sức khỏe, dữ liệu khách hàng, tài liệu mật khi chưa được phép.</li>
-  <li>Ẩn danh hóa dữ liệu (bỏ tên, mã số, thông tin định danh) trước khi xử lý.</li>
-  <li>Đọc chính sách dữ liệu của công cụ: có dùng dữ liệu để huấn luyện không, lưu bao lâu, có tùy chọn tắt không.</li>
-  <li>Tại Việt Nam: <b>Nghị định 13/2023/NĐ-CP</b> là văn bản đầu tiên quy định toàn diện về bảo vệ dữ liệu cá nhân; <b>Luật Bảo vệ dữ liệu cá nhân</b> (2025) có hiệu lực từ 01/01/2026.</li>
+  <li>Xin phép trước khi dùng tác phẩm, hình ảnh, giọng nói của người khác làm đầu vào hoặc để bắt chước.</li>
+  <li>Ghi nguồn khi dùng tư liệu; kiểm tra đầu ra có giống tác phẩm có sẵn không.</li>
+  <li>Quyền tác giả với nội dung do AI tạo phụ thuộc luật từng nước; nhiều nơi yêu cầu đóng góp sáng tạo của con người.</li>
+  <li>Đọc điều khoản sử dụng của công cụ về quyền với đầu ra và mục đích thương mại.</li>
 </ul>
-<h4>2. Bản quyền và sở hữu trí tuệ</h4>
+<h4>2. Dữ liệu cá nhân</h4>
 <ul>
-  <li>Quyền tác giả với nội dung do AI tạo ra phụ thuộc pháp luật từng nước; nhiều nơi yêu cầu có sự sáng tạo của con người.</li>
-  <li>Đầu ra có thể giống tác phẩm có sẵn → rủi ro vi phạm khi dùng thương mại.</li>
-  <li>Dùng hình ảnh, giọng nói của người thật cần có sự đồng ý.</li>
-  <li>Tuân thủ điều khoản sử dụng của công cụ.</li>
+  <li><b>Phân loại</b> dữ liệu: công khai, nội bộ, nhạy cảm (sức khỏe, tài chính, số định danh…).</li>
+  <li><b>Ẩn danh hóa</b> trước khi đưa vào công cụ: bỏ tên, mã số, thông tin nhận dạng.</li>
+  <li><b>Kiểm soát truy cập:</b> chỉ người cần mới được xem; dùng công cụ được tổ chức phê duyệt.</li>
+  <li>Tại Việt Nam: Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân; Luật Bảo vệ dữ liệu cá nhân (2025) có hiệu lực từ 01/01/2026.</li>
 </ul>
-<h4>3. Liêm chính học thuật</h4>
+<h4>3. Rủi ro khi sử dụng</h4>
 <ul>
-  <li>Tuân thủ quy định của giảng viên/nhà trường về việc dùng AI.</li>
-  <li>Minh bạch: ghi rõ phần có AI hỗ trợ và công cụ đã dùng khi được yêu cầu.</li>
-  <li>Người dùng chịu trách nhiệm về nội dung mình nộp, kể cả lỗi do AI gây ra.</li>
+  <li><b>Thông tin sai</b> lan truyền khi đầu ra không được kiểm chứng.</li>
+  <li><b>Deepfake:</b> ảnh, tiếng, video giả người thật. Dấu hiệu: khẩu hình lệch, ánh sáng lạ, nguồn đăng mập mờ.</li>
+  <li><b>Lừa đảo và giả danh:</b> giọng nói giả người thân, email giả lãnh đạo yêu cầu chuyển tiền. Xác minh qua kênh khác trước khi làm theo.</li>
+  <li><b>Prompt injection:</b> chỉ dẫn độc hại cài trong nội dung AI đọc.</li>
 </ul>
-<h4>4. Rủi ro và tác động xã hội</h4>
+<h4>4. Quy trình kiểm soát bốn bước</h4>
+<ol>
+  <li><b>Nhận diện</b> rủi ro trong đầu ra (sai, thiên lệch, vi phạm, lộ dữ liệu).</li>
+  <li><b>Kiểm chứng</b> với nguồn và quy định.</li>
+  <li><b>Điều chỉnh</b> nội dung hoặc prompt.</li>
+  <li><b>Xác nhận</b>: người có trách nhiệm duyệt trước khi dùng.</li>
+</ol>
+<h4>5. Tác động xã hội</h4>
 <ul>
-  <li><b>Deepfake và tin giả:</b> nội dung giả mạo người thật. Dấu hiệu nghi ngờ: khẩu hình không khớp, ánh sáng bất thường, nguồn đăng không rõ.</li>
-  <li><b>Prompt injection:</b> chỉ dẫn độc hại giấu trong nội dung AI đọc (trang web, tệp) để điều khiển AI.</li>
-  <li><b>Việc làm:</b> thay đổi cơ cấu công việc, đòi hỏi kỹ năng mới.</li>
-  <li><b>Môi trường:</b> huấn luyện và vận hành mô hình tiêu thụ nhiều điện năng.</li>
-  <li><b>Phụ thuộc quá mức:</b> suy giảm kỹ năng tự tư duy, viết, giải quyết vấn đề.</li>
+  <li><b>Lợi ích:</b> tăng năng suất, hỗ trợ học tập cá nhân hóa, giúp tiếp cận thông tin dễ hơn.</li>
+  <li><b>Mặt trái:</b> thay đổi cơ cấu việc làm, phụ thuộc quá mức, tiêu thụ điện năng lớn, khoảng cách số.</li>
+  <li><b>Minh bạch:</b> nói rõ phần có AI hỗ trợ; người dùng chịu trách nhiệm cuối cùng.</li>
 </ul>
-<p><b>Con người trong vòng lặp (human-in-the-loop):</b> con người giám sát, kiểm tra và chịu trách nhiệm về quyết định cuối cùng.</p>`,
+${VIDEO_NOTE}`,
+
+  glossary: `
+<p>Nên học cả hai cách gọi vì đề có thể giữ nguyên tiếng Anh. Mẹo: che cột giữa và tự giải thích từng thuật ngữ.</p>
+<table class="generaltable">
+  <tr><th>Tiếng Anh</th><th>Tiếng Việt</th><th>Nhớ nhanh</th></tr>
+  <tr><td>Generative AI</td><td>AI tạo sinh</td><td>Sinh ra nội dung mới</td></tr>
+  <tr><td>Predictive AI</td><td>AI dự đoán</td><td>Đưa ra con số / khả năng</td></tr>
+  <tr><td>Discriminative model</td><td>Mô hình phân biệt</td><td>Gán nhãn cho mẫu có sẵn</td></tr>
+  <tr><td>Large language model (LLM)</td><td>Mô hình ngôn ngữ lớn</td><td>Đoán token tiếp theo trên lượng chữ khổng lồ</td></tr>
+  <tr><td>Token</td><td>Token / đơn vị văn bản</td><td>Mảnh chữ mô hình đọc và viết</td></tr>
+  <tr><td>Parameter</td><td>Tham số</td><td>Trọng số học được</td></tr>
+  <tr><td>Pre-training</td><td>Tiền huấn luyện</td><td>Học kiến thức chung</td></tr>
+  <tr><td>Fine-tuning</td><td>Tinh chỉnh</td><td>Học thêm cho việc riêng</td></tr>
+  <tr><td>RLHF</td><td>Học tăng cường từ phản hồi của con người</td><td>Người chấm, mô hình chỉnh</td></tr>
+  <tr><td>Inference</td><td>Suy luận</td><td>Lúc mô hình trả lời bạn</td></tr>
+  <tr><td>Context window</td><td>Cửa sổ ngữ cảnh</td><td>Sức chứa token mỗi lần</td></tr>
+  <tr><td>Temperature</td><td>Nhiệt độ</td><td>Núm vặn độ ngẫu nhiên</td></tr>
+  <tr><td>Hallucination</td><td>Ảo giác</td><td>Bịa mà nghe như thật</td></tr>
+  <tr><td>Knowledge cutoff</td><td>Mốc dữ liệu</td><td>Sau mốc này mô hình không biết</td></tr>
+  <tr><td>Embedding</td><td>Vectơ nhúng</td><td>Ý nghĩa dưới dạng số</td></tr>
+  <tr><td>Retrieval-augmented generation (RAG)</td><td>Sinh có truy xuất</td><td>Tra tài liệu rồi mới trả lời</td></tr>
+  <tr><td>Multimodal</td><td>Đa phương thức</td><td>Chữ, ảnh, tiếng cùng lúc</td></tr>
+  <tr><td>Diffusion model</td><td>Mô hình khuếch tán</td><td>Khử nhiễu thành ảnh</td></tr>
+  <tr><td>GAN</td><td>Mạng đối nghịch tạo sinh</td><td>Bên sinh vs bên bắt lỗi</td></tr>
+  <tr><td>Transformer</td><td>Transformer</td><td>Attention giữa các token</td></tr>
+  <tr><td>Prompt</td><td>Câu lệnh / lời nhắc</td><td>Cách bạn giao việc</td></tr>
+  <tr><td>Zero-shot / Few-shot</td><td>Không ví dụ / Vài ví dụ</td><td>Có mẫu hay không</td></tr>
+  <tr><td>Chain-of-thought</td><td>Chuỗi suy luận</td><td>Giải từng bước</td></tr>
+  <tr><td>Self-consistency</td><td>Tự nhất quán</td><td>Giải nhiều lần, lấy đa số</td></tr>
+  <tr><td>Prompt chaining</td><td>Nối chuỗi prompt</td><td>Việc lớn chia việc nhỏ</td></tr>
+  <tr><td>Reverse prompting</td><td>Prompt ngược</td><td>Để AI hỏi bạn trước</td></tr>
+  <tr><td>Bias</td><td>Thiên lệch</td><td>Nghiêng về một phía</td></tr>
+  <tr><td>Deepfake</td><td>Nội dung giả mạo sâu</td><td>Giả mặt, giả giọng</td></tr>
+  <tr><td>Personal data</td><td>Dữ liệu cá nhân</td><td>Nhận ra được một người</td></tr>
+  <tr><td>Anonymization</td><td>Ẩn danh hóa</td><td>Gỡ thông tin nhận dạng</td></tr>
+  <tr><td>Intellectual property</td><td>Sở hữu trí tuệ</td><td>Quyền với sáng tạo</td></tr>
+  <tr><td>Prompt injection</td><td>Chèn lệnh độc hại</td><td>Lệnh giấu trong dữ liệu</td></tr>
+  <tr><td>Human-in-the-loop</td><td>Con người trong vòng lặp</td><td>Người duyệt cuối cùng</td></tr>
+</table>`,
 
   a1: `
-<h3>Assignment 1 – So sánh và lựa chọn công cụ AI tạo sinh</h3>
+<p><b>Mục tiêu:</b> chọn được công cụ AI phù hợp và giải thích được vì sao.</p>
 <ol>
-  <li>Chọn 3 công cụ AI tạo sinh bạn có thể truy cập.</li>
-  <li>Lập bảng so sánh: loại đầu vào, loại đầu ra, nhiệm vụ phù hợp, hạn chế, chính sách dữ liệu (tóm tắt).</li>
-  <li>Chọn một nhiệm vụ học tập cụ thể và viết khoảng 150 từ giải thích bạn chọn công cụ nào, vì sao.</li>
+  <li>Chọn một nhiệm vụ thật trong học tập hoặc công việc của bạn.</li>
+  <li>Thử với 2–3 công cụ. Ghi lại: loại đầu vào, loại đầu ra, chất lượng, chính sách dữ liệu, chi phí.</li>
+  <li>Viết khoảng 150 từ: bạn chọn công cụ nào, vì sao, và hạn chế cần lưu ý.</li>
 </ol>`,
   a2: `
-<h3>Assignment 2 – Viết prompt có cấu trúc</h3>
+<p><b>Mục tiêu:</b> viết được prompt có cấu trúc cho ba loại đầu ra.</p>
 <ol>
-  <li>Chọn một tình huống thực tế (viết email, lập kế hoạch học, tóm tắt bài đọc...).</li>
-  <li>Viết <b>phiên bản 1</b>: prompt một câu ngắn. Viết <b>phiên bản 2</b>: có vai trò, bối cảnh, nhiệm vụ, định dạng, ràng buộc (và ví dụ nếu cần).</li>
-  <li>Chạy cả hai, dán kết quả và nhận xét khác biệt (3–5 câu).</li>
+  <li>Chọn một chủ đề (ví dụ: giới thiệu câu lạc bộ của bạn).</li>
+  <li>Viết <b>một prompt văn bản</b> đủ sáu thành phần, <b>một prompt ảnh</b> đủ năm yếu tố, <b>một prompt video</b> có hành động, chuyển động máy quay, âm thanh và ràng buộc.</li>
+  <li>Dán kết quả và ghi 2–3 nhận xét về chỗ cần sửa.</li>
 </ol>`,
   a3: `
-<h3>Assignment 3 – Tinh chỉnh và kiểm chứng</h3>
+<p><b>Mục tiêu:</b> ghi lại quá trình tinh chỉnh và kiểm chứng.</p>
 <ol>
-  <li>Yêu cầu một công cụ AI viết đoạn giới thiệu khoảng 200 từ về một chủ đề có số liệu (ví dụ: thị trường thương mại điện tử Việt Nam).</li>
-  <li>Chọn 3 thông tin trong đầu ra và kiểm chứng với nguồn chính thống; ghi nguồn và kết luận đúng/sai.</li>
-  <li>Chỉ ra ít nhất một dấu hiệu thiên lệch hoặc thiếu góc nhìn (nếu có).</li>
-  <li>Viết prompt đã tinh chỉnh để khắc phục, chạy lại và so sánh.</li>
+  <li>Bắt đầu với một prompt đơn giản có liên quan số liệu.</li>
+  <li>Qua ít nhất 3 vòng tinh chỉnh; mỗi vòng ghi: đổi gì, vì sao, kết quả khác ra sao.</li>
+  <li>Kiểm chứng 3 thông tin trong bản cuối: nguồn đối chiếu, kết luận đúng/sai.</li>
+  <li>Chỉ ra một dấu hiệu thiên lệch (nếu có) và cách bạn xử lý.</li>
 </ol>`,
   a4: `
-<h3>Assignment 4 – Bộ quy tắc dùng AI có trách nhiệm</h3>
+<p><b>Mục tiêu:</b> soạn bộ quy tắc dùng AI cho nhóm học tập hoặc làm việc.</p>
 <ol>
-  <li>Chọn một tình huống rủi ro: dữ liệu cá nhân, bản quyền hình ảnh, deepfake, hoặc dùng AI trong bài tập nhóm.</li>
-  <li>Phân tích: rủi ro gì, ai bị ảnh hưởng, quy định nào liên quan.</li>
-  <li>Đề xuất 5–7 quy tắc sử dụng AI cho nhóm học tập hoặc nơi làm việc của bạn.</li>
+  <li>Liệt kê các việc nhóm hay dùng AI.</li>
+  <li>Với mỗi việc, nêu rủi ro (dữ liệu, bản quyền, sai thông tin, deepfake…).</li>
+  <li>Đề xuất 5–7 quy tắc, mỗi quy tắc nói rõ ai làm, làm khi nào.</li>
 </ol>`,
 
   z1: `
-<h3>Tích hợp Zoom trên LMS</h3>
 <ul>
-  <li>Hoạt động Zoom trong khóa học cho phép giảng viên tạo phòng học trực tuyến ngay trên trang khóa học; người học vào lớp bằng liên kết trong hoạt động.</li>
-  <li>Kiểm tra lịch học, đăng nhập đúng tài khoản được cấp trước giờ học.</li>
-  <li>Bản ghi buổi học (nếu có) thường được đăng lại trong khóa học sau buổi.</li>
+  <li>Hoạt động Zoom trong khóa học giúp vào lớp trực tuyến ngay từ trang khóa học.</li>
+  <li>Đăng nhập đúng tài khoản được cấp, kiểm tra lịch trước giờ học.</li>
+  <li>Bản ghi buổi học (nếu có) thường được đăng lại trong khóa sau buổi.</li>
 </ul>`,
   z2: `
-<h3>Chức năng cơ bản trong Zoom</h3>
 <ul>
-  <li><b>Âm thanh / Video:</b> bật/tắt micro, camera; kiểm tra thiết bị trước khi vào.</li>
-  <li><b>Chia sẻ màn hình:</b> chọn cửa sổ cụ thể thay vì toàn màn hình để tránh lộ thông tin.</li>
-  <li><b>Chat, giơ tay, phản ứng:</b> tương tác mà không làm gián đoạn người nói.</li>
-  <li><b>Phòng nhóm (breakout rooms):</b> thảo luận theo nhóm nhỏ.</li>
-  <li><b>Ghi hình:</b> chỉ ghi khi được phép và thông báo cho người tham gia.</li>
+  <li><b>Micro / camera:</b> kiểm tra thiết bị trước khi vào.</li>
+  <li><b>Chia sẻ màn hình:</b> chọn đúng cửa sổ, tránh lộ thông tin khác.</li>
+  <li><b>Chat, giơ tay, biểu cảm:</b> tương tác không làm gián đoạn.</li>
+  <li><b>Phòng nhóm:</b> thảo luận nhóm nhỏ.</li>
+  <li><b>Ghi hình:</b> chỉ khi được phép và đã báo mọi người.</li>
 </ul>`,
   z3: `
-<h3>Sử dụng AI trong cuộc họp Zoom</h3>
 <ul>
-  <li>Trợ lý AI của Zoom có thể tóm tắt cuộc họp, liệt kê việc cần làm và trả lời câu hỏi về nội dung đã thảo luận (tùy gói và quyền được bật).</li>
-  <li>Thông báo cho người tham gia khi bật tính năng tóm tắt hoặc ghi chép bằng AI.</li>
-  <li>Đọc lại bản tóm tắt trước khi gửi đi. AI có thể hiểu sai hoặc bỏ sót ý.</li>
-  <li>Không thảo luận thông tin mật khi chưa rõ dữ liệu được lưu ở đâu.</li>
+  <li>Trợ lý AI trong Zoom có thể tóm tắt cuộc họp, liệt kê việc cần làm, trả lời câu hỏi về nội dung đã nói (tùy gói và quyền).</li>
+  <li>Báo cho người tham gia khi bật tóm tắt hay ghi chép bằng AI.</li>
+  <li>Đọc lại bản tóm tắt trước khi gửi; AI có thể nghe nhầm hoặc bỏ sót.</li>
+  <li>Không bàn thông tin mật khi chưa rõ dữ liệu lưu ở đâu.</li>
 </ul>`,
   z4: `
-<h3>Soạn thảo và chuẩn bị bài giảng với AI trong Zoom</h3>
 <ul>
-  <li>Dùng không gian tài liệu cộng tác của Zoom để lập dàn ý bài giảng, nhờ AI gợi ý cấu trúc, câu hỏi thảo luận, tóm tắt.</li>
-  <li>Áp dụng kỹ thuật prompt của Buổi 2: nêu đối tượng, thời lượng, mục tiêu, định dạng mong muốn.</li>
-  <li>Kiểm chứng nội dung chuyên môn và nguồn trước khi dùng (Buổi 3).</li>
-  <li>Ghi chú phần có AI hỗ trợ theo quy định của đơn vị (Buổi 4).</li>
+  <li>Dùng tài liệu cộng tác trong Zoom để lên dàn ý, nhờ AI gợi ý cấu trúc, câu hỏi thảo luận.</li>
+  <li>Áp dụng khung prompt Buổi 2: đối tượng, thời lượng, mục tiêu, định dạng.</li>
+  <li>Kiểm chứng nội dung chuyên môn theo Buổi 3 trước khi dạy.</li>
+  <li>Ghi chú phần có AI hỗ trợ theo quy định (Buổi 4).</li>
 </ul>`
 };
