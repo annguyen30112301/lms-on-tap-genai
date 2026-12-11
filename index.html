@@ -7,14 +7,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap">
-  <link id="themeCss" rel="stylesheet" href="assets/theme-classic.css">
+  <link id="cssClassic" rel="stylesheet" href="assets/theme-classic.css" media="all">
+  <link id="cssModern" rel="stylesheet" href="assets/style.css" media="not all">
   <script>
     (function () {
       try {
         var s = JSON.parse(localStorage.getItem("mocklms.genai.v1") || "{}");
         if (s.theme === "modern") {
           document.documentElement.className = "theme-modern";
-          document.getElementById("themeCss").setAttribute("href", "assets/style.css");
+          document.getElementById("cssClassic").media = "not all";
+          document.getElementById("cssModern").media = "all";
         }
       } catch (e) {}
     })();

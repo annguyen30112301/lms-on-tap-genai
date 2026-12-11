@@ -93,9 +93,10 @@
     document.documentElement.className = "theme-" + t;
     document.body.classList.toggle("theme-classic", t === "classic");
     document.body.classList.toggle("theme-modern", t === "modern");
-    var link = document.getElementById("themeCss");
-    var want = "assets/" + (t === "modern" ? "style.css" : "theme-classic.css");
-    if (link && link.getAttribute("href") !== want) link.setAttribute("href", want);
+    if (t === "classic") document.body.classList.remove("drawer-open");
+    var c = document.getElementById("cssClassic"), m = document.getElementById("cssModern");
+    if (c) c.media = t === "classic" ? "all" : "not all";
+    if (m) m.media = t === "modern" ? "all" : "not all";
   }
   function setTheme(t) {
     state.theme = t; save();
@@ -134,7 +135,7 @@
 
   function layoutModern(opts, inner) {
     var r0 = currentRoute()[0];
-    var where = { results: "results", grades: "results", bank: "bank", drill: "drill", import: "import" }[r0] || "course";
+    var where = { results: "results", grades: "results", bank: "bank", drill: "drill", import: "import" }[r0] || (opts.currentAct === "drill" ? "drill" : "course");
     function cur(k) { return where === k ? ' aria-current="page"' : ""; }
     var nav = '<a class="skip" href="#main">Chuyển tới nội dung chính</a><header class="navbar">' +
       '<button class="icon-btn" id="drawerBtn" aria-label="Mục lục khóa học" aria-controls="drawer">' + UI.menu + "</button>" +
